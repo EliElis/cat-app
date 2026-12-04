@@ -28,6 +28,10 @@ function generateOptions(arr) {
   }))
 }
 
+export function getOptionLabel(options, value) {
+  return options.find((opt) => opt.value === value)?.name ?? value
+}
+
 const catOptions = {
   fur: generateOptions(fur),
   color: generateOptions(color)
