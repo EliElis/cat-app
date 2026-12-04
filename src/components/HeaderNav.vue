@@ -1,12 +1,12 @@
 <script setup>
 import Menubar from 'primevue/menubar'
 import { useUserStore } from '@/stores/user'
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const userStore = useUserStore()
 const isLoggedIn = () => userStore?.userData?.email?.length > 0
-const items = ref([
+const allItems = [
   {
     label: 'Sign in',
     icon: 'pi pi-fw pi-sign-in',
@@ -48,7 +48,9 @@ const items = ref([
     visible: () => isLoggedIn(),
     command: () => userStore.logoutUser()
   }
-])
+]
+
+const items = computed(() => allItems.filter((item) => item.visible()))
 </script>
 
 <template>
@@ -63,12 +65,12 @@ const items = ref([
 
       <template #item="{ label, item, props, root, hasSubmenu }">
         <RouterLink v-if="item.route" v-slot="routerProps" :to="item.route" custom>
-          <a :href="routerProps.href" v-bind="props.action">
+          <a :href="routerProps.href" v-bind="props.action" @mousedown.prevent>
             <span v-bind="props.icon" />
             <span v-bind="props.label">{{ label }}</span>
           </a>
         </RouterLink>
-        <a v-else :href="item.url" :target="item.target" v-bind="props.action">
+        <a v-else :href="item.url" :target="item.target" v-bind="props.action" @mousedown.prevent>
           <span v-bind="props.icon" />
           <span v-bind="props.label">{{ label }}</span>
           <span
@@ -83,6 +85,12 @@ const items = ref([
 </template>
 
 <style scoped>
+header :deep(.p-menubar-root-list:focus-visible) {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: var(--border-radius);
+}
+
 .cat-icon {
   &:before {
     content: '';
