@@ -6,7 +6,7 @@ const catApi = {
   methods: {
     async getPhoto(breed = null) {
       return await getApiData(
-        `https://api.thecatapi.com/v1/images/search?limit=1&breed_ids=${breed}`,
+        `https://api.thecatapi.com/v1/images/search?limit=1&breed_ids=${breed}&include_breeds=1&order=RAND`,
         catApiHeaders()
       )
     },
