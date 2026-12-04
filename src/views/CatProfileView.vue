@@ -6,6 +6,7 @@ import Card from 'primevue/card'
 
 import { ref, onMounted, watch } from 'vue'
 import { getFakeApiInfo } from '@/mixins/catApi'
+import catOptions, { getOptionLabel } from '@/mixins/catOptions'
 
 const catStore = useCatStore()
 const props = defineProps(['slug'])
@@ -62,11 +63,11 @@ watch(
 
           <p>
             <span class="font-semibold text-500">Color: </span>
-            {{ currentCat.color }}
+            {{ getOptionLabel(catOptions.color, currentCat.color) }}
           </p>
           <p>
             <span class="font-semibold text-500"> Fur: </span>
-            {{ currentCat.fur }}
+            {{ getOptionLabel(catOptions.fur, currentCat.fur) }}
           </p>
         </div>
       </div>
