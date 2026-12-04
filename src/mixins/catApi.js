@@ -1,14 +1,18 @@
 import { getApiData } from '@/mixins/index'
+
+const catApiHeaders = () => ({ 'x-api-key': import.meta.env.VITE_CAT_API_KEY })
+
 const catApi = {
   methods: {
     async getPhoto(breed = null) {
       return await getApiData(
-        `https://api.thecatapi.com/v1/images/search?limit=1&breed_ids=${breed}`
+        `https://api.thecatapi.com/v1/images/search?limit=1&breed_ids=${breed}`,
+        catApiHeaders()
       )
     },
 
     async getBreeds() {
-      return await getApiData('https://api.thecatapi.com/v1/breeds/')
+      return await getApiData('https://api.thecatapi.com/v1/breeds/', catApiHeaders())
     }
   }
 }

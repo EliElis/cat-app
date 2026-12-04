@@ -21,8 +21,8 @@ export function buildSlug(data, id) {
   return `${name}-${++id}`
 }
 
-export async function getApiData(url) {
-  const resp = await fetch(url)
+export async function getApiData(url, headers = {}) {
+  const resp = await fetch(url, { headers })
   if (!resp.ok) {
     const message = `An error has occured: ${resp.status}`
     throw new Error(message)
