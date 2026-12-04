@@ -6,7 +6,7 @@ const props = defineProps(['cat'])
 const cat = props.cat
 </script>
 <template>
-  <Card class="h-full">
+  <Card class="flex flex-column h-full" :pt="{ body: { class: 'mt-auto' } }">
     <template #header v-if="cat.image">
       <img class="w-12" :alt="cat.name + ' - ' + cat.breed" :src="cat.image.url" />
     </template>
